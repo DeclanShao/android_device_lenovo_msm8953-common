@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">Setelan Obor</string>
-    <string name="torch_summary">Kontrol senter putih/kuning</string>
-    <string name="yellow_torch_brightness_title">Kecerahan Obor Kuning</string>
-    <string name="white_torch_brightness_title">Kecerahan Obor Putih</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">Menyetel level haptic terlalu tinggi dapat menyebabkan kerusakan perangkat keras permanen, gunakan dengan risiko Anda sendiri</string>

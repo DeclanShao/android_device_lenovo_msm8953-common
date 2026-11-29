@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">Фонарик</string>
-    <string name="torch_summary">Яркость белого/желтого светодиода</string>
-    <string name="yellow_torch_brightness_title">Яркость желтого светодиода</string>
-    <string name="white_torch_brightness_title">Яркость белого светодиода</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">Установка слишком высокого тактильного уровня может привести к необратимому повреждению оборудования, используйте на свой страх и риск</string>

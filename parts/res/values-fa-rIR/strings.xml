@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">تنظیمات مشعل</string>
-    <string name="torch_summary">کنترل چراغ قوه سفید/زرد</string>
-    <string name="yellow_torch_brightness_title">روشنایی مشعل زرد</string>
-    <string name="white_torch_brightness_title">روشنایی مشعل سفید</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">تنظیم سطح لمسی بیش از حد بالا ممکن است باعث آسیب دائمی سخت افزار شود، با مسئولیت خود استفاده کنید</string>

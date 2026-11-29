@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">Configuració de la torxa</string>
-    <string name="torch_summary">Control de la llanterna blanc/groc</string>
-    <string name="yellow_torch_brightness_title">Brillo de la torxa groga</string>
-    <string name="white_torch_brightness_title">Brillo de la torxa blanca</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">La configuració d\'un nivell hàptic massa alt\ pot causar danys permanents al maquinari; feu servir sota el vostre propi risc</string>

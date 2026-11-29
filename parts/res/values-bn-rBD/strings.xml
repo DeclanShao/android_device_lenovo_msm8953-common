@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">টর্চ সেটিংস</string>
-    <string name="torch_summary">সাদা/হলুদ টর্চ নিয়ন্ত্রণ</string>
-    <string name="yellow_torch_brightness_title">হলুদ টর্চের উজ্জ্বলতা</string>
-    <string name="white_torch_brightness_title">সাদা টর্চের উজ্জ্বলতা</string>
 
     <!-- Vibration Intensity -->
     <string name = "haptic_warning"> হ্যাপটিক লেভেল খুব বেশি সেট-আপ করলে স্থায়ী হার্ডওয়্যারের ক্ষতি হতে পারে, নিজের ঝুঁকিতে ব্যবহার করুন</string>

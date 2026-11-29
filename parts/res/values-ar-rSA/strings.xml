@@ -24,9 +24,6 @@
 
     <!-- Torch -->
     <string name="torch_title">إعدادات الشعلة</string>
-    <string name="torch_summary">عنصر تحكم مصباح يدوي أبيض / أصفر</string>
-    <string name="yellow_torch_brightness_title">سطوع الشعلة الصفراء</string>
-    <string name="white_torch_brightness_title">سطوع الشعلة البيضاء</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">قد يتسبب إعداد مستوى عالي جدًا في حدوث تلف دائم للأجهزة ، استخدمه على مسؤوليتك الخاصة</string>

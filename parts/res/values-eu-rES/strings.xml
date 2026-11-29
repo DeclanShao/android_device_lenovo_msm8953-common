@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">Antornen ezarpenak</string>
-    <string name="torch_summary">Linterna zuri/horia kontrola</string>
-    <string name="yellow_torch_brightness_title">Antorcha horiaren distira</string>
-    <string name="white_torch_brightness_title">Antorcha Zuriaren distira</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">Haptiko-maila altuegia konfiguratzeak hardwarearen kalte iraunkorrak eragin ditzake, erabili zure ardurapean</string>

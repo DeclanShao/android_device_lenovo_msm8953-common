@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">Nastavení pochodně</string>
-    <string name="torch_summary">Ovládání bílé/žluté baterky</string>
-    <string name="yellow_torch_brightness_title">Jas žluté pochodně</string>
-    <string name="white_torch_brightness_title">Jas bílé pochodně</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">Příliš vysoké nastavení haptické úrovně může způsobit trvalé poškození hardwaru, použití je na vlastní riziko</string>

@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">Настройкі факела</string>
-    <string name="torch_summary">Элемент кіравання белым/жоўтым ліхтарыкам</string>
-    <string name="yellow_torch_brightness_title">Яркасць жоўтага факела</string>
-    <string name="white_torch_brightness_title">Яркасць белага факела</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">Наладжванне занадта высокага тактыльнага ўзроўню можа прывесці да пастаяннага пашкоджання абсталявання, выкарыстоўвайце на свой страх і рызыку</string>

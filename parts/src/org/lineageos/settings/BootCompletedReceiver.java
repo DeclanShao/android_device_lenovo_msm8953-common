@@ -54,12 +54,11 @@ public class BootCompletedReceiver extends BroadcastReceiver {
                     Settings.Global.ANIMATOR_DURATION_SCALE, 0.8f);
         }
 
-        FileUtils.setValue(TorchSettings.TORCH_1_BRIGHTNESS_PATH,
+        // max_brightness is not persistent, re-apply the user's cap on every boot
+        FileUtils.setValue(TorchSettings.TORCH_BRIGHTNESS_PATH,
                 Settings.Secure.getInt(context.getContentResolver(),
-                        TorchSettings.KEY_WHITE_TORCH_BRIGHTNESS, 100));
-        FileUtils.setValue(TorchSettings.TORCH_2_BRIGHTNESS_PATH,
-                Settings.Secure.getInt(context.getContentResolver(),
-                        TorchSettings.KEY_YELLOW_TORCH_BRIGHTNESS, 100));
+                        TorchSettings.KEY_TORCH_BRIGHTNESS,
+                        TorchSettings.TORCH_DEFAULT_CURRENT));
 
     }
 }

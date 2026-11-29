@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">मशाल सेटिंग</string>
-    <string name="torch_summary">फ़्लैशलाइट सफ़ेद/पीला नियंत्रण</string>
-    <string name="yellow_torch_brightness_title">पीली मशाल की चमक</string>
-    <string name="white_torch_brightness_title">सफेद मशाल की चमक</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">हैप्टिक स्तर बहुत अधिक सेट करने से स्थायी हार्डवेयर क्षति हो सकती है, अपने जोखिम पर उपयोग करें</string>

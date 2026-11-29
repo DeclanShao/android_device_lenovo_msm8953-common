@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">Ліхтарик</string>
-    <string name="torch_summary">Яскравість жовтого/білого світлодіода</string>
-    <string name="yellow_torch_brightness_title">Яскравість жовтого світлодіода</string>
-    <string name="white_torch_brightness_title">Яскравість білого світлодіода</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">Налаштування надто високого рівня дотику може спричинити постійне пошкодження апаратного забезпечення, використовуйте на власний ризик</string>

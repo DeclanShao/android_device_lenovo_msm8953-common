@@ -17,11 +17,8 @@
 
 package org.lineageos.settings.torch;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
 import androidx.preference.Preference;
-import androidx.preference.PreferenceCategory;
 
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
@@ -33,38 +30,45 @@ import org.lineageos.settings.R;
 public class TorchSettings extends SettingsBasePreferenceFragment implements
         Preference.OnPreferenceChangeListener {
 
-    public static final String KEY_YELLOW_TORCH_BRIGHTNESS = "yellow_torch_brightness";
-    public static final String KEY_WHITE_TORCH_BRIGHTNESS = "white_torch_brightness";
-    public static final String TORCH_1_BRIGHTNESS_PATH = "sys/devices/platform/soc/200f000.qcom,spmi/spmi-0/spmi0-03/200f000.qcom,spmi:qcom,pmi8950@3:qcom,leds@d300/leds/led:torch_0/max_brightness";
-    public static final String TORCH_2_BRIGHTNESS_PATH = "sys/devices/platform/soc/200f000.qcom,spmi/spmi-0/spmi0-03/200f000.qcom,spmi:qcom,pmi8950@3:qcom,leds@d300/leds/led:torch_1/max_brightness";
+    public static final String KEY_TORCH_BRIGHTNESS = "torch_brightness";
 
-    private CustomSeekBarPreference mWhiteTorchBrightness;
-    private CustomSeekBarPreference mYellowTorchBrightness;
+    /*
+     * TB8703N only has one flash LED, wired to PMI8950 channel 0 (the rear
+     * imx219 uses pmi8950_flash0 + pmi8950_torch0 in the device tree).
+     * Channel 1 is unused, so there is exactly one node to control.
+     *
+     * max_brightness is the per-channel current limit in mA: the driver
+     * (drivers/leds/leds-qpnp-flash.c) sets cdev.max_brightness from
+     * "qcom,max-current" and clamps every brightness request to it.
+     */
+    public static final String TORCH_BRIGHTNESS_PATH =
+            "/sys/devices/platform/soc/200f000.qcom,spmi/spmi-0/spmi0-03"
+            + "/200f000.qcom,spmi:qcom,pmi8950@3:qcom,leds@d300/leds/led:torch_0/max_brightness";
+
+    /* qcom,max-current / qcom,current of pmi8950_torch0 in the device tree. */
+    public static final int TORCH_MAX_CURRENT = 200;
+    public static final int TORCH_DEFAULT_CURRENT = 120;
+
+    private CustomSeekBarPreference mTorchBrightness;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.torch_settings, rootKey);
 
-        mWhiteTorchBrightness = (CustomSeekBarPreference) findPreference(KEY_WHITE_TORCH_BRIGHTNESS);
-        mWhiteTorchBrightness.setEnabled(FileUtils.fileWritable(TORCH_1_BRIGHTNESS_PATH));
-        mWhiteTorchBrightness.setOnPreferenceChangeListener(this);
-
-        mYellowTorchBrightness = (CustomSeekBarPreference) findPreference(KEY_YELLOW_TORCH_BRIGHTNESS);
-        mYellowTorchBrightness.setEnabled(FileUtils.fileWritable(TORCH_2_BRIGHTNESS_PATH));
-        mYellowTorchBrightness.setOnPreferenceChangeListener(this);
+        mTorchBrightness = (CustomSeekBarPreference) findPreference(KEY_TORCH_BRIGHTNESS);
+        if (mTorchBrightness == null) {
+            return;
+        }
+        // Grey the slider out instead of silently failing when init has not
+        // handed the node over to the system group (or a build has no such LED).
+        mTorchBrightness.setEnabled(FileUtils.fileWritable(TORCH_BRIGHTNESS_PATH));
+        mTorchBrightness.setOnPreferenceChangeListener(this);
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object value) {
-        final String key = preference.getKey();
-        switch (key) {
-            case KEY_WHITE_TORCH_BRIGHTNESS:
-                FileUtils.setValue(TORCH_1_BRIGHTNESS_PATH, (int) value);
-                break;
-
-            case KEY_YELLOW_TORCH_BRIGHTNESS:
-                FileUtils.setValue(TORCH_2_BRIGHTNESS_PATH, (int) value);
-                break;
+        if (KEY_TORCH_BRIGHTNESS.equals(preference.getKey())) {
+            FileUtils.setValue(TORCH_BRIGHTNESS_PATH, (int) value);
         }
         return true;
     }

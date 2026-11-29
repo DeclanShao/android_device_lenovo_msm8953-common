@@ -29,7 +29,4 @@
 
     <!-- Torch -->
     <string name="torch_title">Tõrviku seaded</string>
-    <string name="torch_summary">Taskulambi valge/kollane juhtnupp</string>
-    <string name="yellow_torch_brightness_title">Kollase tõrviku heledus</string>
-    <string name="white_torch_brightness_title">Tõrviku valge heledus</string>
 </resources>

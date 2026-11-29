@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">Настройки на фенерчето</string>
-    <string name="torch_summary">Контрол за бяло/жълто фенерче</string>
-    <string name="yellow_torch_brightness_title">Яркост на жълтата факла</string>
-    <string name="white_torch_brightness_title">Яркост на бялата факла</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">Настройването на твърде високо ниво на усещане може да причини трайна повреда на хардуера, използвайте на свой собствен риск</string>

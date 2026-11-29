@@ -28,9 +28,8 @@
 
     <!-- Torch -->
     <string name="torch_title">Torch Settings</string>
-    <string name="torch_summary">Flashlight white/yellow control</string>
-    <string name="yellow_torch_brightness_title">Yellow Torch Brightness</string>
-    <string name="white_torch_brightness_title">White Torch Brightness</string>
+    <string name="torch_summary">Set the flashlight current limit</string>
+    <string name="torch_brightness_title">Maximum current</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">Setting-up haptic level too high may cause permanent hardware damage, use at your own risk</string>

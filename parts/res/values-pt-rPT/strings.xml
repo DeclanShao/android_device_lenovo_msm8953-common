@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">Configurações da tocha</string>
-    <string name="torch_summary">Controle branco/amarelo da lanterna</string>
-    <string name="yellow_torch_brightness_title">Brilho da tocha amarela</string>
-    <string name="white_torch_brightness_title">Brilho da tocha branca</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">Configurar um nível háptico muito alto pode causar danos permanentes ao hardware, use por sua conta e risco</string>

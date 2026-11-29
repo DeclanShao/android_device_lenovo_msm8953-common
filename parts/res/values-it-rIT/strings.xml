@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">Impostazioni della torcia</string>
-    <string name="torch_summary">Controllo luminosità giallo/bianco della torcia</string>
-    <string name="yellow_torch_brightness_title">Impostazioni di luminosità della torcia gialla</string>
-    <string name="white_torch_brightness_title">Impostazioni di luminosità della torcia bianca</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">L\'impostazione di un livello aptico troppo alto può causare danni permanenti all\'hardware, utilizzare a proprio rischio</string>

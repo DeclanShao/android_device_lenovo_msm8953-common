@@ -29,9 +29,6 @@
 
     <!-- Torch -->
     <string name="torch_title">Postavke svjetiljke</string>
-    <string name="torch_summary">Bjelo/žuta kontrola svjetiljke</string>
-    <string name="yellow_torch_brightness_title">Svjetlina žute baklje</string>
-    <string name="white_torch_brightness_title">Svjetlina bijele baklje</string>
 
     <!-- Vibration Intensity -->
     <string name="haptic_warning">Postavljanje previsoke razine dodira može uzrokovati trajno oštećenje hardvera, koristite na vlastitu odgovornost</string>
