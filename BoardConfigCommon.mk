@@ -82,7 +82,6 @@ BOARD_QTI_CAMERA_32BIT_ONLY := true
 TARGET_SUPPORT_HAL1 := false
 
 # Display
-TARGET_SCREEN_DENSITY := 420
 TARGET_USES_ION := true
 
 # Filesystem
