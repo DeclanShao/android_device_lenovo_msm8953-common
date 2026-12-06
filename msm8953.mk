@@ -38,8 +38,7 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    bootable/deprecated-ota \
-    hardware/lenovo
+    bootable/deprecated-ota
 
 # Permissions
 PRODUCT_COPY_FILES += \
