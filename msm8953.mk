@@ -325,12 +325,10 @@ PRODUCT_PACKAGES += \
     qti-telephony-utils-prd \
     qti_telephony_utils.xml \
     qti_telephony_utils_prd.xml \
-    telephony-ext \
-    lenovo-telephony-stub
+    telephony-ext
 
 PRODUCT_BOOT_JARS += \
-    telephony-ext \
-    lenovo-telephony-stub
+    telephony-ext
 
 PRODUCT_PACKAGES += \
     CarrierConfigOverlay
