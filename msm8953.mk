@@ -19,9 +19,6 @@ $(call inherit-product, vendor/lenovo/msm8953-common/msm8953-common-vendor.mk)
 # Add common definitions for Qualcomm
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
-TARGET_BOARD_PLATFORM := msm8953
-TARGET_BOARD_SUFFIX := _64
-
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 # Overlays
@@ -131,7 +128,6 @@ TARGET_BOOTANIMATION_HALF_RES := true
 PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.4-service \
-    camera.msm8953 \
     Aperture
 
 # Cgroup and task_profiles

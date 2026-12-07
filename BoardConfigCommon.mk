@@ -16,6 +16,10 @@
 
 COMMON_PATH := device/lenovo/msm8953-common
 
+# Platform
+TARGET_BOARD_PLATFORM := msm8953
+TARGET_BOARD_SUFFIX := _64
+
 # Architecture
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
