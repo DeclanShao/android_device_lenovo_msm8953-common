@@ -29,3 +29,25 @@ def FullOTA_InstallBegin(info):
   info.script.AppendExtra('set_metadata("/tmp/flash_super_dummy.sh", "uid", 0, "gid", 0, "mode", 0755);')
   info.script.AppendExtra('run_program("/tmp/flash_super_dummy.sh");')
   return
+
+def FullOTA_InstallEnd(info):
+  MoveVariantFirmware(info)
+
+def IncrementalOTA_InstallEnd(info):
+  MoveVariantFirmware(info)
+
+def MoveVariantFirmware(info):
+  # A device whose firmware differs per hardware variant keeps the variants
+  # under /vendor/firmware/variant/<name>/ and ships move_files.sh in
+  # install/bin to promote the matching one at install time. A device that
+  # has no such split simply does not provide the script, and this does
+  # nothing: checking the target files here keeps the mount out of the
+  # updater-script of every tree that inherits this common one.
+  names = info.input_zip.namelist()
+  if ("INSTALL/bin/move_files.sh" not in names and
+      "install/bin/move_files.sh" not in names):
+    return
+  info.script.Mount("/vendor")
+  info.script.AppendExtra('ui_print("Installing variant firmware...");')
+  info.script.AppendExtra('run_program("/sbin/sh", "/tmp/install/bin/move_files.sh");')
+  info.script.Unmount("/vendor")
