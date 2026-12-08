@@ -37,17 +37,29 @@ def IncrementalOTA_InstallEnd(info):
   MoveVariantFirmware(info)
 
 def MoveVariantFirmware(info):
-  # A device whose firmware differs per hardware variant keeps the variants
-  # under /vendor/firmware/variant/<name>/ and ships move_files.sh in
-  # install/bin to promote the matching one at install time. A device that
-  # has no such split simply does not provide the script, and this does
-  # nothing: checking the target files here keeps the mount out of the
-  # updater-script of every tree that inherits this common one.
+  # A device whose firmware is signed per SoC keeps the sets under
+  # /vendor/firmware/variant/<baseband>/, and only the one the bootloader
+  # names may be moved into /vendor/firmware/. A device with a single
+  # firmware set ships no such directory and needs no mount here: keying on
+  # the target files keeps mount("/vendor") out of the updater-script of
+  # every tree that inherits this common one, where a failed mount ends the
+  # install.
   names = info.input_zip.namelist()
-  if ("INSTALL/bin/move_files.sh" not in names and
-      "install/bin/move_files.sh" not in names):
+  if "INSTALL/bin/move_files.sh" not in names:
     return
+  if not any(name.startswith(("VENDOR/firmware/variant/",
+                              "vendor/firmware/variant/"))
+             for name in names):
+    return
+
+  # The script is an install helper: it lives in configs/ and reaches the
+  # target files' INSTALL/ directory, which the updater cannot read, so copy
+  # it into the package's own zip first and unpack it from there.
+  common.ZipWriteStr(info.output_zip, "install/bin/move_files.sh",
+                     info.input_zip.read("INSTALL/bin/move_files.sh"))
   info.script.Mount("/vendor")
   info.script.AppendExtra('ui_print("Installing variant firmware...");')
-  info.script.AppendExtra('run_program("/sbin/sh", "/tmp/install/bin/move_files.sh");')
+  info.script.AppendExtra('package_extract_file("install/bin/move_files.sh", "/tmp/move_files.sh");')
+  info.script.AppendExtra('set_metadata("/tmp/move_files.sh", "uid", 0, "gid", 0, "mode", 0755);')
+  info.script.AppendExtra('run_program("/sbin/sh", "/tmp/move_files.sh");')
   info.script.Unmount("/vendor")

@@ -298,6 +298,15 @@ PRODUCT_PACKAGES += \
     init.target.rc \
     ueventd.qcom.rc
 
+# Variant firmware
+# A device whose firmware is signed per SoC ships one set per baseband under
+# /vendor/firmware/variant/ and needs the matching one in /vendor/firmware/.
+# The script that moves it runs once, inside the updater, so it goes into the
+# package's install/ directory and into no image at all: releasetools.py
+# copies it from there into the zip and unpacks it to /tmp.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/move_files.sh:install/bin/move_files.sh
+
 # RemovePackages
 PRODUCT_PACKAGES += \
     RemovePackages
