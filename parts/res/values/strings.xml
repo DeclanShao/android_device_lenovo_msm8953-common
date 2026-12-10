@@ -72,5 +72,7 @@
     <string name="cpu_oc_title">Performance</string>
     <string name="cpu_oc_summary">Raise the CPU clock ceiling</string>
     <string name="cpu_oc_switch_title">CPU overclock</string>
-    <string name="cpu_oc_switch_summary">Off leaves the ceiling exactly as the kernel brought it up. On allows the 2208 MHz step, one above the 2016 MHz Snapdragon 625 limit; turning it off again writes back the previous value.</string>
+    <string name="cpu_oc_switch_summary">Off holds the CPU at 2016 MHz, the ceiling the Snapdragon 625 was binned for. On adds the 2208 MHz step that only the speed7 part officially carries; turning it off again returns to 2016 MHz.</string>
+    <string name="cpu_oc_unsupported">This kernel does not expose the 2208 MHz step, so the switch cannot be enabled.</string>
+    <string name="cpu_oc_write_failed">The kernel refused the new clock ceiling.</string>
 </resources>

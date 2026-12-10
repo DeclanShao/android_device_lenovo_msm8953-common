@@ -30,18 +30,33 @@ public final class CpuOcUtils {
 
     public static final String PREFS_NAME = "cpu_oc";
     public static final String KEY_ENABLED = "enabled";
-    public static final String KEY_STOCK = "stock_khz";
 
     /*
-     * qcom,cpufreq-table in msm8953.dtsi tops out at 2208000 kHz, one step above
-     * the 2016000 kHz Snapdragon 625 ceiling. The kernel comes up with the whole
-     * table enabled, so this switch never lowers anything by itself: turning it
-     * off writes back whatever ceiling was in effect when it was turned on.
+     * The 625 ships as a speed0/speed2 part: qcom,speed0-bin-v0-cl in
+     * msm8953.dtsi stops at 2016000 kHz, and that is the ceiling the silicon was
+     * binned for. qcom,cpufreq-table carries one more step, 2208000, which the
+     * speed7 part owns; asking cpufreq for it is the overclock.
+     *
+     * Stock therefore means 2016000, not "whatever the kernel came up with":
+     * cpufreq-platdev programs policy->max with the last entry of the table, so
+     * without help the ceiling sits on the 2208 step from the first second.
      */
+    public static final int STOCK_MAX_KHZ = 2016000;
     public static final int OC_MAX_KHZ = 2208000;
 
-    private static final String MAX_FREQ_NODE =
+    /*
+     * msm8953 exposes two cluster policies, so both have to be written. The
+     * per-CPU paths are written as well because a policy directory disappears
+     * once every core in its cluster is offline, and the ceiling would then be
+     * left behind at the overclocked value for the next time it comes up.
+     */
+    private static final String POLICY_MAX_FREQ =
+            "/sys/devices/system/cpu/cpufreq/policy%d/scaling_max_freq";
+    private static final String POLICY_AVAILABLE =
+            "/sys/devices/system/cpu/cpufreq/policy%d/scaling_available_frequencies";
+    private static final String CPU_MAX_FREQ =
             "/sys/devices/system/cpu/cpu%d/cpufreq/scaling_max_freq";
+    private static final int POLICY_COUNT = 2;
     private static final int CPU_COUNT = 8;
 
     private CpuOcUtils() {
@@ -55,53 +70,79 @@ public final class CpuOcUtils {
         return prefs(context).getBoolean(KEY_ENABLED, false);
     }
 
+    private static String readString(String path) {
+        File node = new File(path);
+        if (!node.exists()) {
+            return null;
+        }
+        try (BufferedReader reader = new BufferedReader(new FileReader(node))) {
+            return reader.readLine();
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    private static int readInt(String path) {
+        String line = readString(path);
+        if (line == null) {
+            return 0;
+        }
+        try {
+            return Integer.parseInt(line.trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
     /** Ceiling currently in effect, or 0 when no cpufreq node can be read. */
     public static int readCurrentKhz() {
-        for (int cpu = 0; cpu < CPU_COUNT; cpu++) {
-            File node = new File(String.format(MAX_FREQ_NODE, cpu));
-            if (!node.exists()) {
-                continue;
-            }
-            try (BufferedReader reader = new BufferedReader(new FileReader(node))) {
-                String line = reader.readLine();
-                if (line != null) {
-                    return Integer.parseInt(line.trim());
-                }
-            } catch (IOException | NumberFormatException e) {
-                // try the next core
+        for (int policy = 0; policy < POLICY_COUNT; policy++) {
+            int khz = readInt(String.format(POLICY_MAX_FREQ, policy));
+            if (khz > 0) {
+                return khz;
             }
         }
-        return 0;
+        return readInt(String.format(CPU_MAX_FREQ, 0));
+    }
+
+    /** Whether the kernel's frequency table actually carries the 2208 step. */
+    public static boolean isOcStepAvailable() {
+        String step = String.valueOf(OC_MAX_KHZ);
+        for (int policy = 0; policy < POLICY_COUNT; policy++) {
+            String list = readString(String.format(POLICY_AVAILABLE, policy));
+            if (list != null && list.contains(step)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void writeKhz(int khz) {
+        for (int policy = 0; policy < POLICY_COUNT; policy++) {
+            FileUtils.setValue(String.format(POLICY_MAX_FREQ, policy), khz);
+        }
         for (int cpu = 0; cpu < CPU_COUNT; cpu++) {
-            FileUtils.setValue(String.format(MAX_FREQ_NODE, cpu), khz);
+            FileUtils.setValue(String.format(CPU_MAX_FREQ, cpu), khz);
         }
     }
 
-    /** Re-applies the user's choice at boot; nothing happens when it is off. */
+    /** Applies the stored choice; turning it off restores the stock ceiling. */
     public static void apply(Context context) {
-        if (isEnabled(context)) {
-            writeKhz(OC_MAX_KHZ);
-        }
+        writeKhz(isEnabled(context) ? OC_MAX_KHZ : STOCK_MAX_KHZ);
     }
 
     public static boolean setEnabled(Context context, boolean enabled) {
-        SharedPreferences prefs = prefs(context);
-        if (enabled) {
-            int stock = readCurrentKhz();
-            if (stock > 0 && stock != OC_MAX_KHZ) {
-                prefs.edit().putInt(KEY_STOCK, stock).apply();
-            }
-            writeKhz(OC_MAX_KHZ);
-        } else {
-            int stock = prefs.getInt(KEY_STOCK, 0);
-            if (stock > 0) {
-                writeKhz(stock);
-            }
+        int target = enabled ? OC_MAX_KHZ : STOCK_MAX_KHZ;
+        if (enabled && !isOcStepAvailable()) {
+            return false;
         }
-        prefs.edit().putBoolean(KEY_ENABLED, enabled).apply();
+        writeKhz(target);
+        if (readCurrentKhz() != target) {
+            writeKhz(STOCK_MAX_KHZ);
+            prefs(context).edit().putBoolean(KEY_ENABLED, false).apply();
+            return false;
+        }
+        prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply();
         return true;
     }
 }

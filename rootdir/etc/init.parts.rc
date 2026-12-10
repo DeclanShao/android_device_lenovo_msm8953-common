@@ -9,8 +9,7 @@ on boot
     chmod 0664 /sys/module/leds_qpnp_haptics/parameters/vmax_mv_override
 
 # CPU clock ceiling: 0660 root:system so LenovoParts (uid 1000) can raise it when
-# the overclock switch is on. Deliberately no value is written here: the ceiling
-# stays whatever the kernel came up with until the user opts in.
+# the overclock switch is on.
     chown root system /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
     chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
     chown root system /sys/devices/system/cpu/cpu1/cpufreq/scaling_max_freq
@@ -27,3 +26,12 @@ on boot
     chmod 0660 /sys/devices/system/cpu/cpu6/cpufreq/scaling_max_freq
     chown root system /sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq
     chmod 0660 /sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq
+
+# Boot at the stock ceiling. cpufreq-platdev programs policy->max with the last
+# entry of qcom,cpufreq-table, which is the 2208 MHz speed7 step, so a 625 would
+# otherwise come up one step overclocked. 2016 MHz is what the part was binned
+# for; BootCompletedReceiver lifts it again only when the switch is on.
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 2016000
+    write /sys/devices/system/cpu/cpufreq/policy1/scaling_max_freq 2016000
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq 2016000
+    write /sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq 2016000

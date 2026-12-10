@@ -17,6 +17,7 @@
 package org.lineageos.settings.cpu;
 
 import android.os.Bundle;
+import android.widget.Toast;
 
 import androidx.preference.Preference;
 import androidx.preference.SwitchPreference;
@@ -49,6 +50,16 @@ public class CpuOcSettings extends SettingsBasePreferenceFragment
         if (!KEY_CPU_OC.equals(preference.getKey())) {
             return false;
         }
-        return CpuOcUtils.setEnabled(requireContext(), (Boolean) newValue);
+        boolean enabled = (Boolean) newValue;
+        if (CpuOcUtils.setEnabled(requireContext(), enabled)) {
+            return true;
+        }
+        // Returning false keeps the switch where it was, so the user never sees
+        // an "on" state that the kernel silently refused.
+        int message = CpuOcUtils.isOcStepAvailable()
+                ? R.string.cpu_oc_write_failed
+                : R.string.cpu_oc_unsupported;
+        Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
+        return false;
     }
 }

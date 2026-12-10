@@ -45,8 +45,8 @@ public class BootCompletedReceiver extends BroadcastReceiver {
 
         VibratorStrengthPreference.restore(context);
 
-        // The cpufreq ceiling is not a persisted setting: the kernel always
-        // comes up with its own value, so re-apply the switch if it is on.
+        // init.parts.rc pins the ceiling to the stock 2016 MHz step at boot, so
+        // lift it back to the overclocked step if the switch was left on.
         CpuOcUtils.apply(context);
 
         AppOptimizationUtils.registerUpdateReceiver(context);
