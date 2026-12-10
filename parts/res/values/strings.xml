@@ -68,4 +68,9 @@
     <string name="app_opt_status_not_optimized">Not optimized</string>
     <string name="app_opt_status_unknown">Status unknown</string>
     <string name="app_opt_status_compiling">Compiling\u2026</string>
+
+    <string name="cpu_oc_title">Performance</string>
+    <string name="cpu_oc_summary">Raise the CPU clock ceiling</string>
+    <string name="cpu_oc_switch_title">CPU overclock</string>
+    <string name="cpu_oc_switch_summary">Off leaves the ceiling exactly as the kernel brought it up. On allows the 2208 MHz step, one above the 2016 MHz Snapdragon 625 limit; turning it off again writes back the previous value.</string>
 </resources>

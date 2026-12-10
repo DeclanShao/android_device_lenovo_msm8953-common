@@ -1,2 +1,5 @@
 # LenovoParts App optimization
 set_prop(system_app, lenovoparts_appopt_prop)
+
+# LenovoParts CPU overclock switch: raise / restore the cpufreq ceiling
+allow system_app sysfs_devices_system_cpu:file rw_file_perms;

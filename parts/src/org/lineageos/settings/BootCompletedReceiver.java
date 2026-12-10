@@ -24,6 +24,7 @@ import android.util.Log;
 import android.provider.Settings;
 
 import org.lineageos.settings.appopt.AppOptimizationUtils;
+import org.lineageos.settings.cpu.CpuOcUtils;
 import org.lineageos.settings.doze.DozeUtils;
 import org.lineageos.settings.preferences.FileUtils;
 import org.lineageos.settings.torch.TorchSettings;
@@ -43,6 +44,10 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         }
 
         VibratorStrengthPreference.restore(context);
+
+        // The cpufreq ceiling is not a persisted setting: the kernel always
+        // comes up with its own value, so re-apply the switch if it is on.
+        CpuOcUtils.apply(context);
 
         AppOptimizationUtils.registerUpdateReceiver(context);
 
