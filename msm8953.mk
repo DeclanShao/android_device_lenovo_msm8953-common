@@ -147,6 +147,9 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set_bool,surfaceflinger,register_displayservice,true)
 
+# The display stack only implements gralloc mapper 2.1
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
+
 # Device-specific settings
 PRODUCT_PACKAGES += \
     LenovoDolby \
