@@ -52,11 +52,11 @@ def MoveVariantFirmware(info):
              for name in names):
     return
 
-  # The script is an install helper: it lives in configs/ and reaches the
-  # target files' INSTALL/ directory, which the updater cannot read, so copy
-  # it into the package's own zip first and unpack it from there.
-  common.ZipWriteStr(info.output_zip, "install/bin/move_files.sh",
-                     info.input_zip.read("INSTALL/bin/move_files.sh"))
+  # The script is an install helper: configs/move_files.sh is copied to
+  # install/bin/move_files.sh, which the target files already carry into
+  # the package's own zip, so the updater can unpack it from there.
+  # Adding it again here would duplicate the zip entry and zip2zip
+  # rejects that.
   info.script.Mount("/vendor")
   info.script.AppendExtra('ui_print("Installing variant firmware...");')
   info.script.AppendExtra('package_extract_file("install/bin/move_files.sh", "/tmp/move_files.sh");')
