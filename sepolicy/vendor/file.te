@@ -8,7 +8,7 @@ type sysfs_subsys, sysfs_type, fs_type;
 type rild_file, file_type, vendor_file_type;
 
 # Touchscreen
-type sysctl_mi8953_ts, fs_type, sysfs_type, proc_type;
+type sysctl_lenovo_msm8953_ts, fs_type, sysfs_type, proc_type;
 
 # LenovoParts
 type sysfs_torch, sysfs_type, fs_type;

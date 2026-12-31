@@ -1,5 +1,5 @@
-allow qti_init_shell sysctl_mi8953_ts:dir { r_dir_perms setattr };
-allow qti_init_shell sysctl_mi8953_ts:file { getattr setattr };
+allow qti_init_shell sysctl_lenovo_msm8953_ts:dir { r_dir_perms setattr };
+allow qti_init_shell sysctl_lenovo_msm8953_ts:file { getattr setattr };
 
 # Allow adjust page_cluster setting
 allow qti_init_shell proc_page_cluster:file { open write };
